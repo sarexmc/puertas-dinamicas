@@ -90,17 +90,23 @@ public class PuertaRenderer implements BlockEntityRenderer<PuertaBE> {
         float span = alto * kv;
         float vTop = MathHelper.clamp(0.53f - span / 2f, 0f, 1f - span);
 
-        // ---- cara frontal (z=1) y trasera (z=0) ----
-        VertexConsumer vf = buf.getBuffer(RenderLayer.getEntityCutoutNoCull(izq ? TEX_IZQ : TEX_DER));
-        VertexConsumer vb = buf.getBuffer(RenderLayer.getEntityCutoutNoCull(izq ? TEX_DER : TEX_IZQ));
         float da = Math.abs(xa - libre) * kx, db = Math.abs(xb - libre) * kx;
         float ufa = izq ? 1f - da : da, ufb = izq ? 1f - db : db;
         float uba = izq ? da : 1f - da, ubb = izq ? db : 1f - db;
+
+        // IMPORTANTE: pedir cada buffer justo antes de escribir en él (pedir otro cierra el anterior).
+        // ---- cara frontal (z=1) ----
+        VertexConsumer vf = buf.getBuffer(RenderLayer.getEntityCutoutNoCull(izq ? TEX_IZQ : TEX_DER));
         for (int j = 0; j < alto; j++) {
             float v0 = vTop + span - j * kv, v1 = vTop + span - (j + 1) * kv;
             quad(vf, e, lf[j], ov, 0, 0, 1,
                     new float[]{xa, j, 1, xb, j, 1, xb, j + 1, 1, xa, j + 1, 1},
                     new float[]{ufa, v0, ufb, v0, ufb, v1, ufa, v1});
+        }
+        // ---- cara trasera (z=0) ----
+        VertexConsumer vb = buf.getBuffer(RenderLayer.getEntityCutoutNoCull(izq ? TEX_DER : TEX_IZQ));
+        for (int j = 0; j < alto; j++) {
+            float v0 = vTop + span - j * kv, v1 = vTop + span - (j + 1) * kv;
             quad(vb, e, lb[j], ov, 0, 0, -1,
                     new float[]{xa, j, 0, xb, j, 0, xb, j + 1, 0, xa, j + 1, 0},
                     new float[]{uba, v0, ubb, v0, ubb, v1, uba, v1});
@@ -109,7 +115,7 @@ public class PuertaRenderer implements BlockEntityRenderer<PuertaBE> {
         // ---- cantos y tapas ----
         VertexConsumer vc = buf.getBuffer(RenderLayer.getEntityCutoutNoCull(TEX_BORDE));
         float[] t = {0.1f, 0.1f, 0.4f, 0.1f, 0.4f, 0.4f, 0.1f, 0.4f};
-        float nxL = izq ? 1f : -1f; // libre mira hacia el centro
+        float nxL = izq ? 1f : -1f;
         for (int j = 0; j < alto; j++) {
             int l = Math.max(lf[j], lb[j]);
             quad(vc, e, l, ov, nxL, 0, 0, new float[]{libre, j, 0, libre, j, 1, libre, j + 1, 1, libre, j + 1, 0}, t);
@@ -118,7 +124,7 @@ public class PuertaRenderer implements BlockEntityRenderer<PuertaBE> {
         quad(vc, e, lf[alto - 1], ov, 0, 1, 0, new float[]{xa, alto, 0, xb, alto, 0, xb, alto, 1, xa, alto, 1}, t);
         quad(vc, e, lf[0], ov, 0, -1, 0, new float[]{xa, 0, 0, xb, 0, 0, xb, 0, 1, xa, 0, 1}, t);
 
-        // ---- manijas (una por cara) ----
+        // ---- manijas ----
         VertexConsumer vm = buf.getBuffer(RenderLayer.getEntityCutoutNoCull(TEX_MANIJA));
         float hx = Math.min(1.9f, wL * 0.5f);
         float cx = izq ? libre - hx : libre + hx;
