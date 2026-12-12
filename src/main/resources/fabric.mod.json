@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "puertasbunker",
+  "version": "1.0.0",
+  "name": "Puertas de Búnker",
+  "description": "Puertas de búnker multibloque con tamaño configurable (ancho x alto). Assets originales del RuletaFanProject.",
+  "license": "CC-BY-NC-SA-4.0",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["net.puertasbunker.PuertasBunker"],
+    "client": ["net.puertasbunker.PuertasBunkerCliente"]
+  },
+  "depends": { "fabricloader": ">=0.16.0", "minecraft": "~1.21.1", "java": ">=21", "fabric-api": "*" }
+}

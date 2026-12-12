@@ -1,0 +1,9 @@
+{
+  "block.puertasbunker.puerta_bunker": "Puerta de búnker",
+  "block.puertasbunker.puerta_hoja": "Hoja de puerta (colisión)",
+  "item.puertasbunker.puerta_bunker": "Puerta de búnker",
+  "item.puertasbunker.puerta_bunker.tam": "Puerta de búnker %1$sx%2$s",
+  "itemGroup.puertasbunker.tab": "Puertas de búnker",
+  "subtitles.puertasbunker.abrir": "La puerta de búnker se abre",
+  "subtitles.puertasbunker.cerrar": "La puerta de búnker se cierra"
+}

@@ -1,0 +1,6 @@
+{
+  "puerta.abrir": { "category": "block", "subtitle": "subtitles.puertasbunker.abrir",
+    "sounds": [ { "name": "puertasbunker:puerta_bunker_abrir", "attenuation_distance": 48 } ] },
+  "puerta.cerrar": { "category": "block", "subtitle": "subtitles.puertasbunker.cerrar",
+    "sounds": [ { "name": "puertasbunker:puerta_bunker_cerrar", "attenuation_distance": 48 } ] }
+}

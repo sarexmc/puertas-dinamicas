@@ -1,0 +1,9 @@
+{
+  "block.puertasbunker.puerta_bunker": "Bunker Door",
+  "block.puertasbunker.puerta_hoja": "Door Leaf (collision)",
+  "item.puertasbunker.puerta_bunker": "Bunker Door",
+  "item.puertasbunker.puerta_bunker.tam": "Bunker Door %1$sx%2$s",
+  "itemGroup.puertasbunker.tab": "Bunker Doors",
+  "subtitles.puertasbunker.abrir": "Bunker door opens",
+  "subtitles.puertasbunker.cerrar": "Bunker door closes"
+}
